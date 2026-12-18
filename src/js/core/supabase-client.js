@@ -71,12 +71,16 @@ export function clearCloudSession() {
 function buildHeaders(extra = {}, useAuth = false) {
   const cfg = getCloudConfig();
   const session = getCloudSession();
-  const token = useAuth && session?.access_token ? session.access_token : cfg.anonKey;
-  return {
+  const headers = {
     apikey: cfg.anonKey,
-    Authorization: `Bearer ${token}`,
     ...extra,
   };
+  if (useAuth && session?.access_token) {
+    headers.Authorization = `Bearer ${session.access_token}`;
+  } else if (cfg.anonKey && !cfg.anonKey.startsWith('sb_publishable_')) {
+    headers.Authorization = `Bearer ${cfg.anonKey}`;
+  }
+  return headers;
 }
 
 async function fetchAuthUser(cfg, accessToken) {
@@ -107,9 +111,39 @@ async function refreshSessionToken(cfg, refreshToken) {
   return nextSession;
 }
 
+async function readErrorMessage(res) {
+  try {
+    const body = await res.json();
+    return body?.message || body?.error_description || body?.msg || body?.hint || res.statusText;
+  } catch {
+    return res.statusText || `HTTP ${res.status}`;
+  }
+}
+
 async function checkAdminMembership(cfg, accessToken, userId) {
-  if (!userId) return false;
-  const res = await fetch(
+  if (!accessToken || !userId) {
+    throw new Error('Missing access token or user ID for admin verification.');
+  }
+
+  // Primary check: call SECURITY DEFINER public.is_admin() via PostgREST RPC (uses auth.uid())
+  const rpcRes = await fetch(`${cfg.url}/rest/v1/rpc/is_admin`, {
+    method: 'POST',
+    headers: {
+      apikey: cfg.anonKey,
+      Authorization: `Bearer ${accessToken}`,
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+    },
+    body: '{}',
+  });
+
+  if (rpcRes.ok) {
+    const result = await rpcRes.json();
+    return result === true;
+  }
+
+  // Fallback check: query public.admin_users directly under authenticated RLS
+  const tableRes = await fetch(
     `${cfg.url}/rest/v1/admin_users?user_id=eq.${encodeURIComponent(userId)}&select=user_id`,
     {
       headers: {
@@ -119,14 +153,22 @@ async function checkAdminMembership(cfg, accessToken, userId) {
       },
     },
   );
-  if (!res.ok) return false;
-  const rows = await res.json();
-  return Array.isArray(rows) && rows.length > 0;
+
+  if (tableRes.ok) {
+    const rows = await tableRes.json();
+    return Array.isArray(rows) && rows.length > 0;
+  }
+
+  const rpcErr = await readErrorMessage(rpcRes);
+  const tableErr = await readErrorMessage(tableRes);
+  throw new Error(
+    `Admin verification failed (RPC ${rpcRes.status}: ${rpcErr}; table ${tableRes.status}: ${tableErr})`,
+  );
 }
 
 /**
  * Verifies the current Supabase session against the server and checks
- * `public.admin_users` membership. Never trusts client-side state alone.
+ * `public.is_admin()` / `public.admin_users` membership. Never trusts client-side state alone.
  */
 export async function verifyAdminSession() {
   const cfg = getCloudConfig();
@@ -160,8 +202,8 @@ export async function verifyAdminSession() {
     }
 
     return { authorized: true, user, session };
-  } catch {
-    return { authorized: false, reason: 'network_error' };
+  } catch (err) {
+    return { authorized: false, reason: 'verification_error', error: err.message };
   }
 }
 
@@ -185,11 +227,26 @@ export async function signInWithPassword(email, password) {
     throw new Error(payload.error_description || payload.msg || 'Authentication failed');
   }
 
-  localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(payload));
+  const accessToken = payload?.access_token || payload?.session?.access_token;
+  if (!accessToken) {
+    throw new Error('Supabase authentication did not return an access token.');
+  }
+
+  const normalizedSession = payload?.access_token ? payload : { ...payload.session, user: payload.user };
+  localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(normalizedSession));
 
   // Verify the signed-in user is registered in public.admin_users
-  const userId = payload?.user?.id || (await fetchAuthUser(cfg, payload.access_token))?.id;
-  const isAdmin = await checkAdminMembership(cfg, payload.access_token, userId);
+  const userId =
+    normalizedSession?.user?.id || (await fetchAuthUser(cfg, accessToken))?.id;
+
+  let isAdmin = false;
+  try {
+    isAdmin = await checkAdminMembership(cfg, accessToken, userId);
+  } catch (err) {
+    await signOutCloud();
+    throw err;
+  }
+
   if (!isAdmin) {
     await signOutCloud();
     throw new Error(
@@ -197,7 +254,7 @@ export async function signInWithPassword(email, password) {
     );
   }
 
-  return payload;
+  return normalizedSession;
 }
 
 export async function signOutCloud() {

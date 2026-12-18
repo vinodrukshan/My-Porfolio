@@ -12,6 +12,9 @@ create table if not exists public.admin_users (
 
 alter table public.admin_users enable row level security;
 
+grant usage on schema public to anon, authenticated;
+grant select on public.admin_users to authenticated;
+
 -- Authenticated users may only check their own admin membership row
 drop policy if exists "Admin read own membership" on public.admin_users;
 create policy "Admin read own membership"
@@ -34,6 +37,8 @@ as $$
     where user_id = auth.uid()
   );
 $$;
+
+grant execute on function public.is_admin() to authenticated;
 
 -- 1. Portfolio Content State (single-document CMS state with version timestamp)
 create table if not exists public.portfolio_state (

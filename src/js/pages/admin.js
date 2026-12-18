@@ -847,7 +847,7 @@ function bindEvents() {
   });
 }
 
-function showAdminLoginScreen(reason) {
+function showAdminLoginScreen(reason, errorDetail = '') {
   const gate = document.getElementById('admin-auth-gate');
   const shell = document.getElementById('admin-shell');
   const checking = document.getElementById('auth-checking-state');
@@ -878,6 +878,9 @@ function showAdminLoginScreen(reason) {
     errorBox.removeAttribute('hidden');
   } else if (reason === 'invalid_session') {
     errorBox.textContent = 'Your administrator session expired. Please sign in again.';
+    errorBox.removeAttribute('hidden');
+  } else if (reason === 'verification_error' && errorDetail) {
+    errorBox.textContent = errorDetail;
     errorBox.removeAttribute('hidden');
   }
 
@@ -924,7 +927,7 @@ function showAdminLoginScreen(reason) {
       window.location.replace(target.toString());
       return;
     }
-    showAdminLoginScreen(authResult.reason);
+    showAdminLoginScreen(authResult.reason, authResult.error);
     return;
   }
 

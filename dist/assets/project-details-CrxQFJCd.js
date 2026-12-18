@@ -1,4 +1,4 @@
-import{n as b,i as y,e as t}from"./layout-Rn9hFIae.js";import{r as u}from"./animations-Y3t_YVgB.js";import"./gsap-DdEiTQuA.js";function x(s=[]){var p,e,l;let a=document.getElementById("lightbox-modal");a||(a=document.createElement("div"),a.id="lightbox-modal",a.className="lightbox-modal",a.innerHTML=`
+import{n as b,i as y,e as t}from"./layout-DC8pYiLp.js";import{r as u}from"./animations-Y3t_YVgB.js";import"./gsap-DdEiTQuA.js";function x(s=[]){var p,e,l;let a=document.getElementById("lightbox-modal");a||(a=document.createElement("div"),a.id="lightbox-modal",a.className="lightbox-modal",a.innerHTML=`
       <div class="lightbox-content">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
           <span id="lightbox-caption" style="color:var(--text-secondary);font-size:0.95rem;text-align:left;"></span>

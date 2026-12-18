@@ -1,4 +1,4 @@
-import{i as t,e as i}from"./layout-Rn9hFIae.js";import{r}from"./animations-Y3t_YVgB.js";import"./gsap-DdEiTQuA.js";function n(l,s,e){return`
+import{i as t,e as i}from"./layout-DC8pYiLp.js";import{r}from"./animations-Y3t_YVgB.js";import"./gsap-DdEiTQuA.js";function n(l,s,e){return`
     <div class="surface-card skill-group-card" data-reveal>
       <span class="eyebrow">${s}</span>
       <h2 style="font-size: 1.7rem; margin-top: 10px;">${l}</h2>

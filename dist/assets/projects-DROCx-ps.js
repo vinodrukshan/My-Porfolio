@@ -1,4 +1,4 @@
-import{i as j,e as o,u as v,o as b}from"./layout-Rn9hFIae.js";import{r as w}from"./animations-Y3t_YVgB.js";import"./gsap-DdEiTQuA.js";j("projects",async u=>{var g,m;const s=document.getElementById("page-content");if(!s)return;const{projects:l,pageCopy:d}=u,y=["All",...new Set(l.map(e=>e.category).filter(Boolean))];let r="All",p="";s.innerHTML=`
+import{i as j,e as o,u as v,o as b}from"./layout-DC8pYiLp.js";import{r as w}from"./animations-Y3t_YVgB.js";import"./gsap-DdEiTQuA.js";j("projects",async u=>{var g,m;const s=document.getElementById("page-content");if(!s)return;const{projects:l,pageCopy:d}=u,y=["All",...new Set(l.map(e=>e.category).filter(Boolean))];let r="All",p="";s.innerHTML=`
     <section class="page-hero">
       <div class="container">
         <span class="eyebrow" data-hero-animate>Selected Archive</span>
