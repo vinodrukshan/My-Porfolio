@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="750" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#070A11"/>
+      <stop offset="55%" stop-color="#0D1422"/>
+      <stop offset="100%" stop-color="#101827"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(960 140) rotate(130) scale(480)">
+      <stop offset="0%" stop-color="#00D9FF" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#00D9FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(220 640) rotate(35) scale(420)">
+      <stop offset="0%" stop-color="#3478F6" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#3478F6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accentLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00D9FF"/>
+      <stop offset="100%" stop-color="#3478F6"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" stroke="#FFFFFF" stroke-opacity="0.035" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <rect width="1200" height="750" fill="url(#grid)"/>
+  <rect width="1200" height="750" fill="url(#glowA)"/>
+  <rect width="1200" height="750" fill="url(#glowB)"/>
+  
+    <rect x="112" y="110" width="976" height="500" rx="20" fill="#0B111E" stroke="#FFFFFF" stroke-opacity="0.12"/>
+    <text x="158" y="168" fill="#FFFFFF" font-family="Segoe UI, sans-serif" font-size="24" font-weight="600">Prototype State Transitions &amp; Handoff Specs</text>
+    <rect x="158" y="218" width="260" height="170" rx="14" fill="#101827" stroke="#00D9FF" stroke-opacity="0.4"/>
+    <text x="186" y="266" fill="#00D9FF" font-family="Consolas, monospace" font-size="14">STATE: DEFAULT</text>
+    <text x="186" y="304" fill="#A0AAB9" font-family="Segoe UI, sans-serif" font-size="14">1px subtle border</text>
+    <line x1="418" y1="303" x2="470" y2="303" stroke="#00D9FF" stroke-width="2"/>
+    <rect x="470" y="218" width="260" height="170" rx="14" fill="#101827" stroke="#3478F6" stroke-opacity="0.5"/>
+    <text x="498" y="266" fill="#7AB3FF" font-family="Consolas, monospace" font-size="14">STATE: HOVER / FOCUS</text>
+    <text x="498" y="304" fill="#FFFFFF" font-family="Segoe UI, sans-serif" font-size="14">Accent glow + 4px lift</text>
+    <line x1="730" y1="303" x2="782" y2="303" stroke="#3478F6" stroke-width="2"/>
+    <rect x="782" y="218" width="260" height="170" rx="14" fill="#101827" stroke="#FFFFFF" stroke-opacity="0.2"/>
+    <text x="810" y="266" fill="#FFFFFF" font-family="Consolas, monospace" font-size="14">STATE: ACTIVE VIEW</text>
+    <text x="810" y="304" fill="#A0AAB9" font-family="Segoe UI, sans-serif" font-size="14">GSAP stagger reveal</text>
+    
+  <rect x="0" y="688" width="1200" height="62" fill="#070A11" fill-opacity="0.78"/>
+  <line x1="0" y1="688" x2="1200" y2="688" stroke="#FFFFFF" stroke-opacity="0.08"/>
+  <text x="48" y="724" fill="#FFFFFF" font-family="Segoe UI, Inter, sans-serif" font-size="16" font-weight="600" letter-spacing="1.4">UI/UX DESIGN — INTERACTIVE PROTOTYPE ARCHITECTURE</text>
+  <text x="1152" y="724" text-anchor="end" fill="#A0AAB9" font-family="Consolas, monospace" font-size="13">MOTION & MICRO-INTERACTIONS</text>
+</svg>

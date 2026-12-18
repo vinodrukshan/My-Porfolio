@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="750" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#070A11"/>
+      <stop offset="55%" stop-color="#0D1422"/>
+      <stop offset="100%" stop-color="#101827"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(960 140) rotate(130) scale(480)">
+      <stop offset="0%" stop-color="#00D9FF" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#00D9FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(220 640) rotate(35) scale(420)">
+      <stop offset="0%" stop-color="#3478F6" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#3478F6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accentLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00D9FF"/>
+      <stop offset="100%" stop-color="#3478F6"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" stroke="#FFFFFF" stroke-opacity="0.035" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <rect width="1200" height="750" fill="url(#grid)"/>
+  <rect width="1200" height="750" fill="url(#glowA)"/>
+  <rect width="1200" height="750" fill="url(#glowB)"/>
+  
+    <line x1="250" y1="150" x2="430" y2="570" stroke="url(#accentLine)" stroke-width="14" stroke-linecap="round"/>
+    <circle cx="250" cy="150" r="24" fill="#101827" stroke="#00D9FF" stroke-width="4"/>
+    <path d="M405 385 L680 285 L680 485 Z" fill="#00D9FF" fill-opacity="0.08" stroke="#00D9FF" stroke-opacity="0.3" stroke-dasharray="6 6"/>
+    <path d="M510 347 A110 110 0 0 1 510 423" stroke="#00D9FF" stroke-width="3" fill="none"/>
+    <path d="M570 325 A165 165 0 0 1 570 445" stroke="#00D9FF" stroke-opacity="0.6" stroke-width="3" fill="none"/>
+    <path d="M630 303 A220 220 0 0 1 630 467" stroke="#3478F6" stroke-opacity="0.5" stroke-width="3" fill="none"/>
+    <rect x="430" y="555" width="240" height="16" rx="8" fill="#3478F6" fill-opacity="0.35"/>
+
+    <rect x="740" y="130" width="370" height="130" rx="14" fill="#101827" stroke="#00D9FF" stroke-opacity="0.35"/>
+    <text x="770" y="172" fill="#00D9FF" font-family="Consolas, monospace" font-size="13">DUAL ULTRASONIC RANGING</text>
+    <text x="770" y="210" fill="#FFFFFF" font-family="Segoe UI, sans-serif" font-size="22" font-weight="600">0.2m – 2.0m Scan Cone</text>
+    <text x="770" y="238" fill="#A0AAB9" font-family="Segoe UI, sans-serif" font-size="13">Detects elevated &amp; ground obstacles</text>
+
+    <rect x="740" y="284" width="370" height="130" rx="14" fill="#101827" stroke="#FFFFFF" stroke-opacity="0.1"/>
+    <text x="770" y="326" fill="#7AB3FF" font-family="Consolas, monospace" font-size="13">SURFACE HAZARD PROBE</text>
+    <text x="770" y="364" fill="#FFFFFF" font-family="Segoe UI, sans-serif" font-size="22" font-weight="600">Water &amp; Puddle Detection</text>
+    <text x="770" y="392" fill="#A0AAB9" font-family="Segoe UI, sans-serif" font-size="13">Distinct acoustic tone warning</text>
+
+    <rect x="740" y="438" width="370" height="130" rx="14" fill="#101827" stroke="#FFFFFF" stroke-opacity="0.1"/>
+    <text x="770" y="480" fill="#00D9FF" font-family="Consolas, monospace" font-size="13">TACTILE ERGONOMICS</text>
+    <text x="770" y="518" fill="#FFFFFF" font-family="Segoe UI, sans-serif" font-size="22" font-weight="600">Proportional Haptic Pulse</text>
+    <text x="770" y="546" fill="#A0AAB9" font-family="Segoe UI, sans-serif" font-size="13">Vibration frequency scales with proximity</text>
+    
+  <rect x="0" y="688" width="1200" height="62" fill="#070A11" fill-opacity="0.78"/>
+  <line x1="0" y1="688" x2="1200" y2="688" stroke="#FFFFFF" stroke-opacity="0.08"/>
+  <text x="48" y="724" fill="#FFFFFF" font-family="Segoe UI, Inter, sans-serif" font-size="16" font-weight="600" letter-spacing="1.4">SMART BLIND STICK — ASSISTIVE MOBILITY HARDWARE</text>
+  <text x="1152" y="724" text-anchor="end" fill="#A0AAB9" font-family="Consolas, monospace" font-size="13">ULTRASONIC + MOISTURE + HAPTIC</text>
+</svg>

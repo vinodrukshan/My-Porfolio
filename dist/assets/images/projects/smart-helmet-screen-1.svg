@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="750" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#070A11"/>
+      <stop offset="55%" stop-color="#0D1422"/>
+      <stop offset="100%" stop-color="#101827"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(960 140) rotate(130) scale(480)">
+      <stop offset="0%" stop-color="#00D9FF" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#00D9FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(220 640) rotate(35) scale(420)">
+      <stop offset="0%" stop-color="#3478F6" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#3478F6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accentLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00D9FF"/>
+      <stop offset="100%" stop-color="#3478F6"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" stroke="#FFFFFF" stroke-opacity="0.035" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <rect width="1200" height="750" fill="url(#grid)"/>
+  <rect width="1200" height="750" fill="url(#glowA)"/>
+  <rect width="1200" height="750" fill="url(#glowB)"/>
+  
+    <rect x="96" y="140" width="230" height="390" rx="16" fill="#101827" stroke="#00D9FF" stroke-opacity="0.35"/>
+    <text x="124" y="188" fill="#00D9FF" font-family="Consolas, monospace" font-size="14">HELMET UNIT</text>
+    <rect x="124" y="218" width="174" height="58" rx="10" fill="#070A11" stroke="#FFFFFF" stroke-opacity="0.12"/>
+    <text x="211" y="252" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, sans-serif" font-size="14">IR Wear Sensor</text>
+    <rect x="124" y="294" width="174" height="58" rx="10" fill="#070A11" stroke="#FFFFFF" stroke-opacity="0.12"/>
+    <text x="211" y="328" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, sans-serif" font-size="14">MQ-3 Alcohol Sensor</text>
+    <rect x="124" y="370" width="174" height="58" rx="10" fill="#070A11" stroke="#FFFFFF" stroke-opacity="0.12"/>
+    <text x="211" y="404" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, sans-serif" font-size="14">MPU6050 Impact</text>
+
+    <path d="M326 335 L464 335" stroke="#00D9FF" stroke-width="3" stroke-dasharray="6 6"/>
+    <text x="395" y="316" text-anchor="middle" fill="#00D9FF" font-family="Consolas, monospace" font-size="13">433MHz RF</text>
+
+    <rect x="464" y="140" width="260" height="390" rx="16" fill="#101827" stroke="#3478F6" stroke-opacity="0.4"/>
+    <text x="494" y="188" fill="#7AB3FF" font-family="Consolas, monospace" font-size="14">BIKE MCU NODE</text>
+    <rect x="494" y="232" width="200" height="82" rx="10" fill="#070A11" stroke="#3478F6" stroke-opacity="0.3"/>
+    <text x="594" y="278" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, sans-serif" font-size="15">Relay Ignition Control</text>
+    <rect x="494" y="338" width="200" height="82" rx="10" fill="#070A11" stroke="#00D9FF" stroke-opacity="0.3"/>
+    <text x="594" y="384" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, sans-serif" font-size="15">NEO-6M GPS + SIM800L</text>
+
+    <path d="M724 378 L850 378" stroke="#00D9FF" stroke-width="3"/>
+    <rect x="850" y="220" width="250" height="240" rx="16" fill="#101827" stroke="#00D9FF" stroke-opacity="0.4"/>
+    <text x="880" y="268" fill="#00D9FF" font-family="Consolas, monospace" font-size="14">EMERGENCY SMS</text>
+    <text x="880" y="314" fill="#FFFFFF" font-family="Segoe UI, sans-serif" font-size="15">Impact Detected!</text>
+    <text x="880" y="346" fill="#A0AAB9" font-family="Consolas, monospace" font-size="13">LAT: 6.9739 N</text>
+    <text x="880" y="370" fill="#A0AAB9" font-family="Consolas, monospace" font-size="13">LON: 79.9155 E</text>
+    <rect x="880" y="396" width="180" height="34" rx="8" fill="#00D9FF" fill-opacity="0.16"/>
+    <text x="970" y="418" text-anchor="middle" fill="#00D9FF" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700">DISPATCHED &lt; 1.2s</text>
+    
+  <rect x="0" y="688" width="1200" height="62" fill="#070A11" fill-opacity="0.78"/>
+  <line x1="0" y1="688" x2="1200" y2="688" stroke="#FFFFFF" stroke-opacity="0.08"/>
+  <text x="48" y="724" fill="#FFFFFF" font-family="Segoe UI, Inter, sans-serif" font-size="16" font-weight="600" letter-spacing="1.4">SMART HELMET — HARDWARE TELEMETRY PIPELINE</text>
+  <text x="1152" y="724" text-anchor="end" fill="#A0AAB9" font-family="Consolas, monospace" font-size="13">RF LINK & EMERGENCY DISPATCH</text>
+</svg>

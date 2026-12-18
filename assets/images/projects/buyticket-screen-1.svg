@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="750" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#070A11"/>
+      <stop offset="55%" stop-color="#0D1422"/>
+      <stop offset="100%" stop-color="#101827"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(960 140) rotate(130) scale(480)">
+      <stop offset="0%" stop-color="#00D9FF" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#00D9FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(220 640) rotate(35) scale(420)">
+      <stop offset="0%" stop-color="#3478F6" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#3478F6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accentLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00D9FF"/>
+      <stop offset="100%" stop-color="#3478F6"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" stroke="#FFFFFF" stroke-opacity="0.035" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <rect width="1200" height="750" fill="url(#grid)"/>
+  <rect width="1200" height="750" fill="url(#glowA)"/>
+  <rect width="1200" height="750" fill="url(#glowB)"/>
+  
+    <rect x="104" y="92" width="992" height="536" rx="18" fill="#0B111E" stroke="#FFFFFF" stroke-opacity="0.1"/>
+    <path d="M280 156 Q600 116 920 156" stroke="#00D9FF" stroke-width="5" fill="none"/>
+    <text x="600" y="182" text-anchor="middle" fill="#A0AAB9" font-family="Consolas, monospace" font-size="14" letter-spacing="4">MAIN STAGE</text>
+    <rect x="230" y="230" width="42" height="36" rx="8" fill="#101827" fill-opacity="0.7" stroke="#3478F6"/><rect x="294" y="230" width="42" height="36" rx="8" fill="#101827" fill-opacity="0.7" stroke="#3478F6"/><rect x="358" y="230" width="42" height="36" rx="8" fill="#101827" fill-opacity="0.7" stroke="#3478F6"/><rect x="422" y="230" width="42" height="36" rx="8" fill="#101827" fill-opacity="0.7" stroke="#3478F6"/><rect x="486" y="230" width="42" height="36" rx="8" fill="#1F2937" fill-opacity="0.7" stroke="#374151"/><rect x="550" y="230" width="42" height="36" rx="8" fill="#1F2937" fill-opacity="0.7" stroke="#374151"/><rect x="614" y="230" width="42" height="36" rx="8" fill="#1F2937" fill-opacity="0.7" stroke="#374151"/><rect x="678" y="230" width="42" height="36" rx="8" fill="#1F2937" fill-opacity="0.7" stroke="#374151"/><rect x="742" y="230" width="42" height="36" rx="8" fill="#101827" fill-opacity="0.7" stroke="#3478F6"/><rect x="806" y="230" width="42" height="36" rx="8" fill="#101827" fill-opacity="0.7" stroke="#3478F6"/><rect x="870" y="230" width="42" height="36" rx="8" fill="#101827" fill-opacity="0.7" stroke="#3478F6"/><rect x="934" y="230" width="42" height="36" rx="8" fill="#101827" fill-opacity="0.7" stroke="#3478F6"/><rect x="230" y="292" width="42" height="36" rx="8" fill="#101827" fill-opacity="0.7" stroke="#3478F6"/><rect x="294" y="292" width="42" height="36" rx="8" fill="#101827" fill-opacity="0.7" stroke="#3478F6"/><rect x="358" y="292" width="42" height="36" rx="8" fill="#101827" fill-opacity="0.7" stroke="#3478F6"/><rect x="422" y="292" width="42" height="36" rx="8" fill="#101827" fill-opacity="0.7" stroke="#3478F6"/><rect x="486" y="292" width="42" height="36" rx="8" fill="#101827" fill-opacity="0.7" stroke="#3478F6"/><rect x="550" y="292" width="42" height="36" rx="8" fill="#00D9FF" fill-opacity="0.9" stroke="#00D9FF"/><rect x="614" y="292" width="42" height="36" rx="8" fill="#00D9FF" fill-opacity="0.9" stroke="#00D9FF"/><rect x="678" y="292" width="42" height="36" rx="8" fill="#101827" fill-opacity="0.7" stroke="#3478F6"/><rect x="742" y="292" width="42" height="36" rx="8" fill="#101827" fill-opacity="0.7" stroke="#3478F6"/><rect x="806" y="292" width="42" height="36" rx="8" fill="#101827" fill-opacity="0.7" stroke="#3478F6"/><rect x="870" y="292" width="42" height="36" rx="8" fill="#101827" fill-opacity="0.7" stroke="#3478F6"/><rect x="934" y="292" width="42" height="36" rx="8" fill="#101827" fill-opacity="0.7" stroke="#3478F6"/><rect x="230" y="354" width="42" height="36" rx="8" fill="#101827" fill-opacity="0.7" stroke="#3478F6"/><rect x="294" y="354" width="42" height="36" rx="8" fill="#101827" fill-opacity="0.7" stroke="#3478F6"/><rect x="358" y="354" width="42" height="36" rx="8" fill="#101827" fill-opacity="0.7" stroke="#3478F6"/><rect x="422" y="354" width="42" height="36" rx="8" fill="#101827" fill-opacity="0.7" stroke="#3478F6"/><rect x="486" y="354" width="42" height="36" rx="8" fill="#101827" fill-opacity="0.7" stroke="#3478F6"/><rect x="550" y="354" width="42" height="36" rx="8" fill="#101827" fill-opacity="0.7" stroke="#3478F6"/><rect x="614" y="354" width="42" height="36" rx="8" fill="#101827" fill-opacity="0.7" stroke="#3478F6"/><rect x="678" y="354" width="42" height="36" rx="8" fill="#101827" fill-opacity="0.7" stroke="#3478F6"/><rect x="742" y="354" width="42" height="36" rx="8" fill="#101827" fill-opacity="0.7" stroke="#3478F6"/><rect x="806" y="354" width="42" height="36" rx="8" fill="#101827" fill-opacity="0.7" stroke="#3478F6"/><rect x="870" y="354" width="42" height="36" rx="8" fill="#101827" fill-opacity="0.7" stroke="#3478F6"/><rect x="934" y="354" width="42" height="36" rx="8" fill="#101827" fill-opacity="0.7" stroke="#3478F6"/><rect x="230" y="416" width="42" height="36" rx="8" fill="#101827" fill-opacity="0.7" stroke="#3478F6"/><rect x="294" y="416" width="42" height="36" rx="8" fill="#101827" fill-opacity="0.7" stroke="#3478F6"/><rect x="358" y="416" width="42" height="36" rx="8" fill="#101827" fill-opacity="0.7" stroke="#3478F6"/><rect x="422" y="416" width="42" height="36" rx="8" fill="#101827" fill-opacity="0.7" stroke="#3478F6"/><rect x="486" y="416" width="42" height="36" rx="8" fill="#101827" fill-opacity="0.7" stroke="#3478F6"/><rect x="550" y="416" width="42" height="36" rx="8" fill="#101827" fill-opacity="0.7" stroke="#3478F6"/><rect x="614" y="416" width="42" height="36" rx="8" fill="#101827" fill-opacity="0.7" stroke="#3478F6"/><rect x="678" y="416" width="42" height="36" rx="8" fill="#101827" fill-opacity="0.7" stroke="#3478F6"/><rect x="742" y="416" width="42" height="36" rx="8" fill="#101827" fill-opacity="0.7" stroke="#3478F6"/><rect x="806" y="416" width="42" height="36" rx="8" fill="#101827" fill-opacity="0.7" stroke="#3478F6"/><rect x="870" y="416" width="42" height="36" rx="8" fill="#101827" fill-opacity="0.7" stroke="#3478F6"/><rect x="934" y="416" width="42" height="36" rx="8" fill="#101827" fill-opacity="0.7" stroke="#3478F6"/>
+    <rect x="230" y="510" width="740" height="72" rx="14" fill="#101827" stroke="#00D9FF" stroke-opacity="0.3"/>
+    <text x="266" y="552" fill="#FFFFFF" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600">2 Seats Selected: B6, B7 (VIP Tier)</text>
+    <rect x="770" y="526" width="174" height="40" rx="20" fill="url(#accentLine)"/>
+    <text x="857" y="551" text-anchor="middle" fill="#070A11" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700">Checkout · LKR 9,000</text>
+    
+  <rect x="0" y="688" width="1200" height="62" fill="#070A11" fill-opacity="0.78"/>
+  <line x1="0" y1="688" x2="1200" y2="688" stroke="#FFFFFF" stroke-opacity="0.08"/>
+  <text x="48" y="724" fill="#FFFFFF" font-family="Segoe UI, Inter, sans-serif" font-size="16" font-weight="600" letter-spacing="1.4">BUYTICKET — INTERACTIVE SEAT MAP</text>
+  <text x="1152" y="724" text-anchor="end" fill="#A0AAB9" font-family="Consolas, monospace" font-size="13">VENUE TIER RESERVATION</text>
+</svg>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="750" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#070A11"/>
+      <stop offset="55%" stop-color="#0D1422"/>
+      <stop offset="100%" stop-color="#101827"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(960 140) rotate(130) scale(480)">
+      <stop offset="0%" stop-color="#00D9FF" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#00D9FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(220 640) rotate(35) scale(420)">
+      <stop offset="0%" stop-color="#3478F6" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#3478F6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accentLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00D9FF"/>
+      <stop offset="100%" stop-color="#3478F6"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" stroke="#FFFFFF" stroke-opacity="0.035" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <rect width="1200" height="750" fill="url(#grid)"/>
+  <rect width="1200" height="750" fill="url(#glowA)"/>
+  <rect width="1200" height="750" fill="url(#glowB)"/>
+  
+    <rect x="90" y="72" width="1020" height="568" rx="22" fill="#0B111E" stroke="#00D9FF" stroke-opacity="0.25"/>
+    <text x="140" y="132" fill="#00D9FF" font-family="Consolas, monospace" font-size="15" letter-spacing="3">PUBLIC LOBBY DISPLAY · CLINIC WING A</text>
+    <rect x="140" y="168" width="520" height="416" rx="18" fill="#101827" stroke="#00D9FF" stroke-opacity="0.4"/>
+    <text x="180" y="220" fill="#A0AAB9" font-family="Segoe UI, sans-serif" font-size="18">CURRENT TOKEN CALLED</text>
+    <text x="180" y="346" fill="#FFFFFF" font-family="Consolas, monospace" font-size="108" font-weight="700">A-104</text>
+    <rect x="180" y="392" width="260" height="44" rx="10" fill="url(#accentLine)"/>
+    <text x="310" y="421" text-anchor="middle" fill="#070A11" font-family="Segoe UI, sans-serif" font-size="17" font-weight="700">PROCEED TO ROOM 02</text>
+    <text x="180" y="540" fill="#A0AAB9" font-family="Segoe UI, sans-serif" font-size="15">Dr. K. Perera · Cardiology Outpatient</text>
+
+    <rect x="692" y="168" width="368" height="124" rx="16" fill="#101827" stroke="#FFFFFF" stroke-opacity="0.09"/>
+    <text x="724" y="210" fill="#A0AAB9" font-family="Segoe UI, sans-serif" font-size="14">ROOM 01 · GENERAL</text>
+    <text x="724" y="262" fill="#00D9FF" font-family="Consolas, monospace" font-size="44" font-weight="700">G-088</text>
+
+    <rect x="692" y="314" width="368" height="124" rx="16" fill="#101827" stroke="#FFFFFF" stroke-opacity="0.09"/>
+    <text x="724" y="356" fill="#A0AAB9" font-family="Segoe UI, sans-serif" font-size="14">ROOM 03 · PEDIATRICS</text>
+    <text x="724" y="408" fill="#FFFFFF" font-family="Consolas, monospace" font-size="44" font-weight="700">P-031</text>
+
+    <rect x="692" y="460" width="368" height="124" rx="16" fill="#101827" stroke="#FFFFFF" stroke-opacity="0.09"/>
+    <text x="724" y="502" fill="#A0AAB9" font-family="Segoe UI, sans-serif" font-size="14">PHARMACY · WINDOW 02</text>
+    <text x="724" y="554" fill="#7AB3FF" font-family="Consolas, monospace" font-size="44" font-weight="700">RX-119</text>
+    
+  <rect x="0" y="688" width="1200" height="62" fill="#070A11" fill-opacity="0.78"/>
+  <line x1="0" y1="688" x2="1200" y2="688" stroke="#FFFFFF" stroke-opacity="0.08"/>
+  <text x="48" y="724" fill="#FFFFFF" font-family="Segoe UI, Inter, sans-serif" font-size="16" font-weight="600" letter-spacing="1.4">HOSPITAL QUEUE — LOBBY DISPLAY MONITOR</text>
+  <text x="1152" y="724" text-anchor="end" fill="#A0AAB9" font-family="Consolas, monospace" font-size="13">WAITING ROOM PUBLIC SCREEN</text>
+</svg>

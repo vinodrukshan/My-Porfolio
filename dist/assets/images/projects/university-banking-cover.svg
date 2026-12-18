@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="750" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#070A11"/>
+      <stop offset="55%" stop-color="#0D1422"/>
+      <stop offset="100%" stop-color="#101827"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(960 140) rotate(130) scale(480)">
+      <stop offset="0%" stop-color="#00D9FF" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#00D9FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(220 640) rotate(35) scale(420)">
+      <stop offset="0%" stop-color="#3478F6" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#3478F6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accentLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00D9FF"/>
+      <stop offset="100%" stop-color="#3478F6"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" stroke="#FFFFFF" stroke-opacity="0.035" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <rect width="1200" height="750" fill="url(#grid)"/>
+  <rect width="1200" height="750" fill="url(#glowA)"/>
+  <rect width="1200" height="750" fill="url(#glowB)"/>
+  
+    <rect x="88" y="76" width="1024" height="560" rx="20" fill="#0B111E" stroke="#FFFFFF" stroke-opacity="0.1"/>
+    <rect x="132" y="122" width="400" height="220" rx="16" fill="url(#accentLine)" fill-opacity="0.14" stroke="#00D9FF" stroke-opacity="0.45"/>
+    <text x="164" y="164" fill="#00D9FF" font-family="Consolas, monospace" font-size="13" letter-spacing="2">CAMPUS ACCOUNT CARD</text>
+    <text x="164" y="226" fill="#FFFFFF" font-family="Consolas, monospace" font-size="36" font-weight="700">LKR 148,500.00</text>
+    <text x="164" y="298" fill="#A0AAB9" font-family="Consolas, monospace" font-size="14">ACC // UOK-2025-88412</text>
+
+    <rect x="564" y="122" width="504" height="220" rx="16" fill="#101827" stroke="#FFFFFF" stroke-opacity="0.09"/>
+    <text x="596" y="164" fill="#FFFFFF" font-family="Segoe UI, sans-serif" font-size="17" font-weight="600">Atomic Transaction Services</text>
+    <rect x="596" y="192" width="210" height="52" rx="10" fill="#FFFFFF" fill-opacity="0.04"/>
+    <text x="616" y="224" fill="#00D9FF" font-family="Segoe UI, sans-serif" font-size="14" font-weight="600">Deposit &amp; Withdraw</text>
+    <rect x="824" y="192" width="210" height="52" rx="10" fill="#FFFFFF" fill-opacity="0.04"/>
+    <text x="844" y="224" fill="#7AB3FF" font-family="Segoe UI, sans-serif" font-size="14" font-weight="600">Peer Fee Transfer</text>
+    <rect x="596" y="260" width="210" height="52" rx="10" fill="#FFFFFF" fill-opacity="0.04"/>
+    <text x="616" y="292" fill="#FFFFFF" font-family="Segoe UI, sans-serif" font-size="14">Scholarship Ledger</text>
+    <rect x="824" y="260" width="210" height="52" rx="10" fill="#FFFFFF" fill-opacity="0.04"/>
+    <text x="844" y="292" fill="#FFFFFF" font-family="Segoe UI, sans-serif" font-size="14">Audit Statement</text>
+
+    <rect x="132" y="370" width="936" height="226" rx="16" fill="#101827" stroke="#FFFFFF" stroke-opacity="0.08"/>
+    <text x="164" y="410" fill="#A0AAB9" font-family="Consolas, monospace" font-size="13">RECENT VERIFIED LEDGER ENTRIES</text>
+    <line x1="164" y1="430" x2="1036" y2="430" stroke="#FFFFFF" stroke-opacity="0.08"/>
+    <text x="164" y="472" fill="#FFFFFF" font-family="Consolas, monospace" font-size="14">TX-9012</text>
+    <text x="300" y="472" fill="#A0AAB9" font-family="Segoe UI, sans-serif" font-size="15">Semester Tuition Settlement</text>
+    <text x="1036" y="472" text-anchor="end" fill="#00D9FF" font-family="Consolas, monospace" font-size="15">- LKR 24,000.00</text>
+    <text x="164" y="522" fill="#FFFFFF" font-family="Consolas, monospace" font-size="14">TX-9011</text>
+    <text x="300" y="522" fill="#A0AAB9" font-family="Segoe UI, sans-serif" font-size="15">Merit Bursary Credit</text>
+    <text x="1036" y="522" text-anchor="end" fill="#7AB3FF" font-family="Consolas, monospace" font-size="15">+ LKR 45,000.00</text>
+    
+  <rect x="0" y="688" width="1200" height="62" fill="#070A11" fill-opacity="0.78"/>
+  <line x1="0" y1="688" x2="1200" y2="688" stroke="#FFFFFF" stroke-opacity="0.08"/>
+  <text x="48" y="724" fill="#FFFFFF" font-family="Segoe UI, Inter, sans-serif" font-size="16" font-weight="600" letter-spacing="1.4">UNIVERSITY BANKING SYSTEM</text>
+  <text x="1152" y="724" text-anchor="end" fill="#A0AAB9" font-family="Consolas, monospace" font-size="13">JAVA OOP // STUDENT LEDGER ENGINE</text>
+</svg>

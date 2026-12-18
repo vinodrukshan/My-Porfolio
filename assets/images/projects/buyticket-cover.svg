@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="750" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#070A11"/>
+      <stop offset="55%" stop-color="#0D1422"/>
+      <stop offset="100%" stop-color="#101827"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(960 140) rotate(130) scale(480)">
+      <stop offset="0%" stop-color="#00D9FF" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#00D9FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(220 640) rotate(35) scale(420)">
+      <stop offset="0%" stop-color="#3478F6" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#3478F6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accentLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00D9FF"/>
+      <stop offset="100%" stop-color="#3478F6"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" stroke="#FFFFFF" stroke-opacity="0.035" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <rect width="1200" height="750" fill="url(#grid)"/>
+  <rect width="1200" height="750" fill="url(#glowA)"/>
+  <rect width="1200" height="750" fill="url(#glowB)"/>
+  
+    <rect x="88" y="76" width="1024" height="560" rx="20" fill="#0B111E" stroke="#FFFFFF" stroke-opacity="0.1"/>
+    <rect x="128" y="114" width="600" height="250" rx="16" fill="#101827" stroke="#00D9FF" stroke-opacity="0.35"/>
+    <rect x="160" y="144" width="120" height="26" rx="13" fill="#00D9FF" fill-opacity="0.16"/>
+    <text x="220" y="162" text-anchor="middle" fill="#00D9FF" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700">LIVE IN COLOMBO</text>
+    <text x="160" y="218" fill="#FFFFFF" font-family="Segoe UI, sans-serif" font-size="34" font-weight="700">Aurora Sound Festival</text>
+    <text x="160" y="256" fill="#A0AAB9" font-family="Segoe UI, sans-serif" font-size="15">Nelum Pokuna Amphitheatre · Sat 19:30</text>
+    <rect x="160" y="294" width="176" height="42" rx="21" fill="url(#accentLine)"/>
+    <text x="248" y="321" text-anchor="middle" fill="#070A11" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700">Reserve Seats →</text>
+
+    <rect x="756" y="114" width="316" height="482" rx="18" fill="#101827" stroke="#FFFFFF" stroke-opacity="0.12"/>
+    <text x="788" y="158" fill="#00D9FF" font-family="Consolas, monospace" font-size="13">DIGITAL E-TICKET</text>
+    <text x="788" y="196" fill="#FFFFFF" font-family="Segoe UI, sans-serif" font-size="22" font-weight="700">VIP BALCONY · A12</text>
+    <line x1="788" y1="226" x2="1040" y2="226" stroke="#FFFFFF" stroke-opacity="0.12" stroke-dasharray="6 6"/>
+    <rect x="834" y="264" width="160" height="160" rx="12" fill="#FFFFFF"/>
+    <rect x="854" y="284" width="44" height="44" fill="#070A11"/>
+    <rect x="930" y="284" width="44" height="44" fill="#070A11"/>
+    <rect x="854" y="360" width="44" height="44" fill="#070A11"/>
+    <rect x="912" y="340" width="60" height="60" fill="#3478F6"/>
+    <text x="914" y="476" text-anchor="middle" fill="#A0AAB9" font-family="Consolas, monospace" font-size="13">PASS #BT-88241</text>
+    <rect x="796" y="510" width="236" height="46" rx="10" fill="#00D9FF" fill-opacity="0.14" stroke="#00D9FF" stroke-opacity="0.35"/>
+    <text x="914" y="538" text-anchor="middle" fill="#00D9FF" font-family="Segoe UI, sans-serif" font-size="14" font-weight="600">Instant QR Check-In</text>
+
+    <rect x="128" y="392" width="186" height="204" rx="14" fill="#101827" stroke="#FFFFFF" stroke-opacity="0.08"/>
+    <text x="152" y="438" fill="#FFFFFF" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600">Tech Summit</text>
+    <text x="152" y="468" fill="#00D9FF" font-family="Consolas, monospace" font-size="14">LKR 2,500</text>
+    <rect x="335" y="392" width="186" height="204" rx="14" fill="#101827" stroke="#FFFFFF" stroke-opacity="0.08"/>
+    <text x="359" y="438" fill="#FFFFFF" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600">Indie Night</text>
+    <text x="359" y="468" fill="#00D9FF" font-family="Consolas, monospace" font-size="14">LKR 3,800</text>
+    <rect x="542" y="392" width="186" height="204" rx="14" fill="#101827" stroke="#FFFFFF" stroke-opacity="0.08"/>
+    <text x="566" y="438" fill="#FFFFFF" font-family="Segoe UI, sans-serif" font-size="16" font-weight="600">Design Expo</text>
+    <text x="566" y="468" fill="#00D9FF" font-family="Consolas, monospace" font-size="14">LKR 1,900</text>
+    
+  <rect x="0" y="688" width="1200" height="62" fill="#070A11" fill-opacity="0.78"/>
+  <line x1="0" y1="688" x2="1200" y2="688" stroke="#FFFFFF" stroke-opacity="0.08"/>
+  <text x="48" y="724" fill="#FFFFFF" font-family="Segoe UI, Inter, sans-serif" font-size="16" font-weight="600" letter-spacing="1.4">BUYTICKET — ONLINE EVENT TICKETING PLATFORM</text>
+  <text x="1152" y="724" text-anchor="end" fill="#A0AAB9" font-family="Consolas, monospace" font-size="13">WEB APP // SEAT DISCOVERY & E-PASS</text>
+</svg>
