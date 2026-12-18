@@ -1,15 +1,15 @@
-import{n as b,i as y,e as t}from"./layout-C7-gxixQ.js";import{r as u}from"./animations-Y3t_YVgB.js";import"./gsap-DdEiTQuA.js";function x(s=[]){var p,e,c;let a=document.getElementById("lightbox-modal");a||(a=document.createElement("div"),a.id="lightbox-modal",a.className="lightbox-modal",a.innerHTML=`
+import{n as b,i as y,e as t}from"./layout-Rn9hFIae.js";import{r as u}from"./animations-Y3t_YVgB.js";import"./gsap-DdEiTQuA.js";function x(s=[]){var p,e,l;let a=document.getElementById("lightbox-modal");a||(a=document.createElement("div"),a.id="lightbox-modal",a.className="lightbox-modal",a.innerHTML=`
       <div class="lightbox-content">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-          <span id="lightbox-caption" style="color:var(--text-secondary);font-size:0.95rem;"></span>
-          <div style="display:flex;gap:8px;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
+          <span id="lightbox-caption" style="color:var(--text-secondary);font-size:0.95rem;text-align:left;"></span>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
             <button type="button" class="btn btn-ghost" id="lightbox-prev">← Prev</button>
             <button type="button" class="btn btn-ghost" id="lightbox-next">Next →</button>
             <button type="button" class="btn btn-ghost" id="lightbox-close">Close ✕</button>
           </div>
         </div>
         <img id="lightbox-img" alt="" />
-      </div>`,document.body.appendChild(a));let r=0;async function o(i){if(!s.length)return;r=(i+s.length)%s.length;const l=s[r],g=document.getElementById("lightbox-img"),m=document.getElementById("lightbox-caption"),v=await b(l.url);g.src=v||l.url,g.alt=l.caption||"Project screenshot",m.textContent=l.caption||`Screenshot ${r+1} of ${s.length}`,a.classList.add("open")}function d(){a.classList.remove("open")}(p=document.getElementById("lightbox-close"))==null||p.addEventListener("click",d),(e=document.getElementById("lightbox-prev"))==null||e.addEventListener("click",()=>o(r-1)),(c=document.getElementById("lightbox-next"))==null||c.addEventListener("click",()=>o(r+1)),a.addEventListener("click",i=>{i.target===a&&d()}),document.addEventListener("keydown",i=>{a.classList.contains("open")&&(i.key==="Escape"&&d(),i.key==="ArrowLeft"&&o(r-1),i.key==="ArrowRight"&&o(r+1))}),document.querySelectorAll("[data-lightbox-index]").forEach(i=>{i.addEventListener("click",()=>{o(Number(i.getAttribute("data-lightbox-index")||0))})})}y("projects",async s=>{var m,v;const a=document.getElementById("page-content");if(!a)return;const o=new URLSearchParams(window.location.search).get("id"),d=s.projects.findIndex(n=>n.id===o),p=d>=0?d:0,e=s.projects[p];if(!e){a.innerHTML='<section class="section"><div class="container"><h1>No projects available.</h1></div></section>';return}document.title=`${e.title} — ${s.profile.name}`;const c=(m=e.screenshots)!=null&&m.length?e.screenshots:[{url:e.coverImage||"./assets/images/projects/uiux-design-cover.svg",caption:e.title}],i=e.coverImage||((v=c[0])==null?void 0:v.url)||"./assets/images/projects/uiux-design-cover.svg",l=s.projects[(p-1+s.projects.length)%s.projects.length],g=s.projects[(p+1)%s.projects.length];a.innerHTML=`
+      </div>`,document.body.appendChild(a));let r=0;async function o(i){if(!s.length)return;r=(i+s.length)%s.length;const c=s[r],g=document.getElementById("lightbox-img"),m=document.getElementById("lightbox-caption"),v=await b(c.url);g.src=v||c.url,g.alt=c.caption||"Project screenshot",m.textContent=c.caption||`Screenshot ${r+1} of ${s.length}`,a.classList.add("open")}function d(){a.classList.remove("open")}(p=document.getElementById("lightbox-close"))==null||p.addEventListener("click",d),(e=document.getElementById("lightbox-prev"))==null||e.addEventListener("click",()=>o(r-1)),(l=document.getElementById("lightbox-next"))==null||l.addEventListener("click",()=>o(r+1)),a.addEventListener("click",i=>{i.target===a&&d()}),document.addEventListener("keydown",i=>{a.classList.contains("open")&&(i.key==="Escape"&&d(),i.key==="ArrowLeft"&&o(r-1),i.key==="ArrowRight"&&o(r+1))}),document.querySelectorAll("[data-lightbox-index]").forEach(i=>{i.addEventListener("click",()=>{o(Number(i.getAttribute("data-lightbox-index")||0))})})}y("projects",async s=>{var m,v;const a=document.getElementById("page-content");if(!a)return;const o=new URLSearchParams(window.location.search).get("id"),d=s.projects.findIndex(n=>n.id===o),p=d>=0?d:0,e=s.projects[p];if(!e){a.innerHTML='<section class="section"><div class="container"><h1>No projects available.</h1></div></section>';return}document.title=`${e.title} — ${s.profile.name}`;const l=(m=e.screenshots)!=null&&m.length?e.screenshots:[{url:e.coverImage||"./assets/images/projects/uiux-design-cover.svg",caption:e.title}],i=e.coverImage||((v=l[0])==null?void 0:v.url)||"./assets/images/projects/uiux-design-cover.svg",c=s.projects[(p-1+s.projects.length)%s.projects.length],g=s.projects[(p+1)%s.projects.length];a.innerHTML=`
     <section class="page-hero">
       <div class="container">
         <a href="./projects.html" class="btn btn-ghost" style="margin-bottom: 20px;">← Back to All Projects</a>
@@ -43,7 +43,7 @@ import{n as b,i as y,e as t}from"./layout-C7-gxixQ.js";import{r as u}from"./anim
           </div>
           <div>
             <div class="case-meta-label">Visuals</div>
-            <strong>${c.length} Showcase Assets</strong>
+            <strong>${l.length} Showcase Assets</strong>
           </div>
           <div>
             <div class="case-meta-label">Stack</div>
@@ -100,7 +100,7 @@ import{n as b,i as y,e as t}from"./layout-C7-gxixQ.js";import{r as u}from"./anim
           </div>
 
           <div class="gallery-grid">
-            ${c.map((n,h)=>`
+            ${l.map((n,h)=>`
                 <figure class="gallery-item" data-lightbox-index="${h}" style="margin: 0;" data-reveal>
                   <img
                     data-media-src="${t(n.url||"")}"
@@ -114,12 +114,12 @@ import{n as b,i as y,e as t}from"./layout-C7-gxixQ.js";import{r as u}from"./anim
         </div>
 
         <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--border-subtle);">
-          <a href="./project-details.html?id=${encodeURIComponent(l.id)}" class="btn btn-secondary">
-            ← ${t(l.title)}
+          <a href="./project-details.html?id=${encodeURIComponent(c.id)}" class="btn btn-secondary">
+            ← ${t(c.title)}
           </a>
           <a href="./project-details.html?id=${encodeURIComponent(g.id)}" class="btn btn-secondary">
             ${t(g.title)} →
           </a>
         </div>
       </div>
-    </section>`,x(c),u()});
+    </section>`,x(l),u()});

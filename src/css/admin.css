@@ -1,3 +1,40 @@
+/* Protected Admin Authentication Gate */
+.auth-gate {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 460px;
+  padding: clamp(24px, 4vw, 36px);
+}
+
+.auth-error {
+  margin: 0 0 14px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  background: rgba(248, 113, 113, 0.1);
+  border: 1px solid rgba(248, 113, 113, 0.35);
+  color: #fca5a5;
+  font-size: 0.88rem;
+}
+
+.auth-cloud-details {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.auth-cloud-details summary {
+  cursor: pointer;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}
+
 /* Dedicated Admin Dashboard Interface (admin.html) */
 .admin-shell {
   min-height: 100vh;
@@ -50,8 +87,10 @@
 }
 
 .admin-main {
-  padding: 28px clamp(20px, 3vw, 44px) 64px;
+  padding: 28px clamp(16px, 3vw, 44px) 64px;
   max-width: 1120px;
+  width: 100%;
+  min-width: 0;
 }
 
 .admin-topbar {
@@ -180,8 +219,29 @@
     height: auto;
     border-right: none;
     border-bottom: 1px solid var(--border-subtle);
+    padding: 18px 16px;
+  }
+  .admin-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .admin-grid-2 {
     grid-template-columns: 1fr;
+  }
+  #admin-preview-iframe {
+    height: min(62vh, 480px) !important;
+  }
+}
+
+@media (max-width: 560px) {
+  .admin-nav {
+    grid-template-columns: 1fr;
+  }
+  .admin-card {
+    padding: 18px;
+  }
+  .toast {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
   }
 }

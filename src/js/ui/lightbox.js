@@ -12,9 +12,9 @@ export function attachLightbox(items = []) {
     modal.className = 'lightbox-modal';
     modal.innerHTML = `
       <div class="lightbox-content">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-          <span id="lightbox-caption" style="color:var(--text-secondary);font-size:0.95rem;"></span>
-          <div style="display:flex;gap:8px;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
+          <span id="lightbox-caption" style="color:var(--text-secondary);font-size:0.95rem;text-align:left;"></span>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
             <button type="button" class="btn btn-ghost" id="lightbox-prev">← Prev</button>
             <button type="button" class="btn btn-ghost" id="lightbox-next">Next →</button>
             <button type="button" class="btn btn-ghost" id="lightbox-close">Close ✕</button>

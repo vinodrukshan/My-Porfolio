@@ -1,4 +1,4 @@
-import{i as o,e}from"./layout-C7-gxixQ.js";import{r as d}from"./animations-Y3t_YVgB.js";import"./gsap-DdEiTQuA.js";o("experience",async n=>{const t=document.getElementById("page-content");if(!t)return;const{experience:l,education:c,pageCopy:s}=n;t.innerHTML=`
+import{i as o,e}from"./layout-Rn9hFIae.js";import{r as d}from"./animations-Y3t_YVgB.js";import"./gsap-DdEiTQuA.js";o("experience",async n=>{const t=document.getElementById("page-content");if(!t)return;const{experience:l,education:c,pageCopy:s}=n;t.innerHTML=`
     <section class="page-hero">
       <div class="container">
         <span class="eyebrow" data-hero-animate>Career Timeline</span>

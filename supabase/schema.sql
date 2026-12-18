@@ -1,8 +1,39 @@
 -- ============================================================================
 -- Vinod Rukshan Portfolio — Production Supabase Schema (Postgres + Storage + RLS)
--- Run this SQL inside your Supabase Project SQL Editor to enable multi-device
--- administration, authenticated edits, cloud image/CV uploads, and contact inbox.
+-- Non-destructive migration: safe to run on an existing Supabase project.
 -- ============================================================================
+
+-- 0. Authorized Admin Users Whitelist
+create table if not exists public.admin_users (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  email text not null,
+  created_at timestamptz not null default now()
+);
+
+alter table public.admin_users enable row level security;
+
+-- Authenticated users may only check their own admin membership row
+drop policy if exists "Admin read own membership" on public.admin_users;
+create policy "Admin read own membership"
+  on public.admin_users
+  for select
+  to authenticated
+  using (user_id = auth.uid());
+
+-- Helper function used across all admin RLS policies
+create or replace function public.is_admin()
+returns boolean
+language sql
+security definer
+set search_path = public
+stable
+as $$
+  select exists (
+    select 1
+    from public.admin_users
+    where user_id = auth.uid()
+  );
+$$;
 
 -- 1. Portfolio Content State (single-document CMS state with version timestamp)
 create table if not exists public.portfolio_state (
@@ -22,14 +53,15 @@ create policy "Public read portfolio_state"
   to anon, authenticated
   using (true);
 
--- Only authenticated admin users can insert or update portfolio content
+-- Only authorized admin users (in public.admin_users) can insert, update, or delete
 drop policy if exists "Authenticated write portfolio_state" on public.portfolio_state;
-create policy "Authenticated write portfolio_state"
+drop policy if exists "Admin write portfolio_state" on public.portfolio_state;
+create policy "Admin write portfolio_state"
   on public.portfolio_state
   for all
   to authenticated
-  using (true)
-  with check (true);
+  using (public.is_admin())
+  with check (public.is_admin());
 
 -- 2. Contact Messages Inbox
 create table if not exists public.contact_messages (
@@ -51,20 +83,22 @@ create policy "Public insert contact_messages"
   to anon, authenticated
   with check (true);
 
--- Only authenticated admin can read or delete messages
+-- Only authorized admin users can read or delete messages
 drop policy if exists "Authenticated read contact_messages" on public.contact_messages;
-create policy "Authenticated read contact_messages"
+drop policy if exists "Admin read contact_messages" on public.contact_messages;
+create policy "Admin read contact_messages"
   on public.contact_messages
   for select
   to authenticated
-  using (true);
+  using (public.is_admin());
 
 drop policy if exists "Authenticated delete contact_messages" on public.contact_messages;
-create policy "Authenticated delete contact_messages"
+drop policy if exists "Admin delete contact_messages" on public.contact_messages;
+create policy "Admin delete contact_messages"
   on public.contact_messages
   for delete
   to authenticated
-  using (true);
+  using (public.is_admin());
 
 -- 3. Storage Bucket for Profile Photo, Project Screenshots, and CV PDF
 insert into storage.buckets (id, name, public)
@@ -79,24 +113,37 @@ create policy "Public read portfolio-media"
   to anon, authenticated
   using (bucket_id = 'portfolio-media');
 
--- Authenticated upload, update, and delete
+-- Only authorized admin users can upload, update, and delete assets
 drop policy if exists "Authenticated upload portfolio-media" on storage.objects;
-create policy "Authenticated upload portfolio-media"
+drop policy if exists "Admin upload portfolio-media" on storage.objects;
+create policy "Admin upload portfolio-media"
   on storage.objects
   for insert
   to authenticated
-  with check (bucket_id = 'portfolio-media');
+  with check (bucket_id = 'portfolio-media' and public.is_admin());
 
 drop policy if exists "Authenticated update portfolio-media" on storage.objects;
-create policy "Authenticated update portfolio-media"
+drop policy if exists "Admin update portfolio-media" on storage.objects;
+create policy "Admin update portfolio-media"
   on storage.objects
   for update
   to authenticated
-  using (bucket_id = 'portfolio-media');
+  using (bucket_id = 'portfolio-media' and public.is_admin());
 
 drop policy if exists "Authenticated delete portfolio-media" on storage.objects;
-create policy "Authenticated delete portfolio-media"
+drop policy if exists "Admin delete portfolio-media" on storage.objects;
+create policy "Admin delete portfolio-media"
   on storage.objects
   for delete
   to authenticated
-  using (bucket_id = 'portfolio-media');
+  using (bucket_id = 'portfolio-media' and public.is_admin());
+
+-- ============================================================================
+-- ONE-TIME MANUAL STEP:
+-- After creating your admin user in Supabase Dashboard -> Authentication -> Users,
+-- run the following query (with your real admin email) in SQL Editor:
+--
+-- insert into public.admin_users (user_id, email)
+-- select id, email from auth.users where email = 'your-admin-email@example.com'
+-- on conflict (user_id) do nothing;
+-- ============================================================================

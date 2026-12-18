@@ -4,13 +4,77 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Portfolio Admin Studio — Vinod Rukshan</title>
-  <script type="module" crossorigin src="./assets/admin-mldHRXAQ.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/layout-C7-gxixQ.js">
-  <link rel="stylesheet" crossorigin href="./assets/layout-C4L3qS7F.css">
-  <link rel="stylesheet" crossorigin href="./assets/admin-DrX-uOnh.css">
+  <script type="module" crossorigin src="./assets/admin-YnPhAhHE.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/layout-Rn9hFIae.js">
+  <link rel="stylesheet" crossorigin href="./assets/layout-BRQXfGT1.css">
+  <link rel="stylesheet" crossorigin href="./assets/admin-aSQgvDVl.css">
 </head>
 <body>
-  <div class="admin-shell">
+  <!-- PROTECTED ADMIN AUTHENTICATION GATE -->
+  <section id="admin-auth-gate" class="auth-gate">
+    <div class="surface-card auth-card">
+      <a href="./index.html" class="brand-link" style="margin-bottom: 20px;">
+        <span class="brand-mark">VR.</span>
+        <span>
+          Admin Studio
+          <span class="brand-name-sub">Protected Access</span>
+        </span>
+      </a>
+
+      <div id="auth-checking-state">
+        <span class="eyebrow">Security Check</span>
+        <h1 style="font-size: 1.55rem; margin-top: 10px;">Verifying Administrator Session…</h1>
+        <p style="color: var(--text-secondary); margin: 10px 0 0; font-size: 0.94rem;">
+          Validating Supabase authentication and Row Level Security permissions.
+        </p>
+      </div>
+
+      <form id="admin-login-form" hidden>
+        <span class="eyebrow">Administrator Login</span>
+        <h1 style="font-size: 1.7rem; margin-top: 10px;">Sign In to Admin Studio</h1>
+        <p style="color: var(--text-secondary); margin: 8px 0 22px; font-size: 0.92rem;">
+          Access is restricted to authorized administrators registered in Supabase.
+        </p>
+
+        <div class="form-field">
+          <label for="gate-email">Admin Email</label>
+          <input id="gate-email" class="form-input" type="email" autocomplete="email" required placeholder="admin@vinodrukshan.dev" />
+        </div>
+        <div class="form-field">
+          <label for="gate-password">Password</label>
+          <input id="gate-password" class="form-input" type="password" autocomplete="current-password" required placeholder="••••••••" />
+        </div>
+
+        <p id="gate-error" class="auth-error" role="alert" hidden></p>
+
+        <div style="display: grid; gap: 10px; margin-top: 8px;">
+          <button type="submit" class="btn btn-primary" id="gate-submit-btn">Sign In</button>
+          <a href="./index.html" class="btn btn-ghost">← Return to Public Portfolio</a>
+        </div>
+
+        <details id="gate-cloud-details" class="auth-cloud-details">
+          <summary>Supabase Connection Settings</summary>
+          <div style="margin-top: 14px;">
+            <div class="form-field">
+              <label for="gate-sb-url">Supabase Project URL</label>
+              <input id="gate-sb-url" class="form-input" type="url" placeholder="https://your-project-id.supabase.co" />
+            </div>
+            <div class="form-field">
+              <label for="gate-sb-key">Supabase Anon Public Key</label>
+              <input id="gate-sb-key" class="form-input" type="text" placeholder="eyJhbGciOi..." />
+            </div>
+            <div class="form-field">
+              <label for="gate-sb-bucket">Storage Bucket</label>
+              <input id="gate-sb-bucket" class="form-input" type="text" value="portfolio-media" />
+            </div>
+            <button type="button" class="btn btn-secondary" id="gate-save-cfg-btn" style="width: 100%;">Save Connection Settings</button>
+          </div>
+        </details>
+      </form>
+    </div>
+  </section>
+
+  <div class="admin-shell" id="admin-shell" hidden>
     <aside class="admin-sidebar">
       <a href="./index.html" class="brand-link">
         <span class="brand-mark" id="admin-brand-mark">VR.</span>
@@ -35,6 +99,7 @@
         <button type="button" class="btn btn-primary" id="admin-save-all">Save All Changes</button>
         <button type="button" class="btn btn-secondary" id="admin-preview-toggle">Preview Live Site</button>
         <a href="./index.html" target="_blank" class="btn btn-ghost">Open Public Portfolio ↗</a>
+        <button type="button" class="btn btn-ghost" id="admin-logout-btn" style="color: #f87171; border-color: rgba(248, 113, 113, 0.32);">Sign Out</button>
       </div>
     </aside>
 
@@ -346,10 +411,10 @@
 
       <!-- LIVE PREVIEW DRAWER -->
       <div class="admin-card" id="admin-preview-box" style="display: none; margin-top: 24px;">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px;">
           <h3 style="font-size: 1.15rem;">Live Website Preview</h3>
-          <div style="display: flex; gap: 8px;">
-            <select id="preview-page-select" class="form-input" style="padding: 6px 12px; width: auto;">
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; max-width: 100%;">
+            <select id="preview-page-select" class="form-input" style="padding: 6px 12px; width: auto; max-width: 100%;">
               <option value="./index.html">Home (index.html)</option>
               <option value="./about.html">About (about.html)</option>
               <option value="./projects.html">Projects (projects.html)</option>

@@ -1,24 +1,39 @@
 /**
  * Lightweight Zero-Dependency Supabase REST, Auth & Storage Client.
- * Enables true multi-device cloud persistence, authenticated admin access,
- * and permanent HTTPS asset hosting when Supabase credentials are configured.
+ * Supports Vite env vars (VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY, VITE_SUPABASE_BUCKET)
+ * and runtime configuration, plus server-verified Admin Auth + RLS enforcement.
  */
 
 const CONFIG_STORAGE_KEY = 'vr_portfolio_cloud_config_v1';
 const SESSION_STORAGE_KEY = 'vr_portfolio_cloud_session_v1';
 
+function getEnvConfig() {
+  const env = typeof import.meta !== 'undefined' && import.meta.env ? import.meta.env : {};
+  return {
+    url: (env.VITE_SUPABASE_URL || '').trim().replace(/\/+$/, ''),
+    anonKey: (env.VITE_SUPABASE_ANON_KEY || '').trim(),
+    bucket: (env.VITE_SUPABASE_BUCKET || '').trim(),
+  };
+}
+
 export function getCloudConfig() {
+  const envCfg = getEnvConfig();
   try {
     const raw = localStorage.getItem(CONFIG_STORAGE_KEY);
-    if (!raw) return { url: '', anonKey: '', bucket: 'portfolio-media' };
-    const parsed = JSON.parse(raw);
+    const parsed = raw ? JSON.parse(raw) : {};
     return {
-      url: (parsed.url || '').replace(/\/+$/, ''),
-      anonKey: parsed.anonKey || '',
-      bucket: parsed.bucket || 'portfolio-media',
+      url: (envCfg.url || parsed.url || '').replace(/\/+$/, ''),
+      anonKey: envCfg.anonKey || parsed.anonKey || '',
+      bucket: envCfg.bucket || parsed.bucket || 'portfolio-media',
+      fromEnv: Boolean(envCfg.url && envCfg.anonKey),
     };
   } catch {
-    return { url: '', anonKey: '', bucket: 'portfolio-media' };
+    return {
+      url: envCfg.url,
+      anonKey: envCfg.anonKey,
+      bucket: envCfg.bucket || 'portfolio-media',
+      fromEnv: Boolean(envCfg.url && envCfg.anonKey),
+    };
   }
 }
 
@@ -64,6 +79,92 @@ function buildHeaders(extra = {}, useAuth = false) {
   };
 }
 
+async function fetchAuthUser(cfg, accessToken) {
+  const res = await fetch(`${cfg.url}/auth/v1/user`, {
+    headers: {
+      apikey: cfg.anonKey,
+      Authorization: `Bearer ${accessToken}`,
+    },
+  });
+  if (!res.ok) return null;
+  return res.json();
+}
+
+async function refreshSessionToken(cfg, refreshToken) {
+  if (!refreshToken) return null;
+  const res = await fetch(`${cfg.url}/auth/v1/token?grant_type=refresh_token`, {
+    method: 'POST',
+    headers: {
+      apikey: cfg.anonKey,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ refresh_token: refreshToken }),
+  });
+  if (!res.ok) return null;
+  const nextSession = await res.json();
+  if (!nextSession?.access_token) return null;
+  localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(nextSession));
+  return nextSession;
+}
+
+async function checkAdminMembership(cfg, accessToken, userId) {
+  if (!userId) return false;
+  const res = await fetch(
+    `${cfg.url}/rest/v1/admin_users?user_id=eq.${encodeURIComponent(userId)}&select=user_id`,
+    {
+      headers: {
+        apikey: cfg.anonKey,
+        Authorization: `Bearer ${accessToken}`,
+        Accept: 'application/json',
+      },
+    },
+  );
+  if (!res.ok) return false;
+  const rows = await res.json();
+  return Array.isArray(rows) && rows.length > 0;
+}
+
+/**
+ * Verifies the current Supabase session against the server and checks
+ * `public.admin_users` membership. Never trusts client-side state alone.
+ */
+export async function verifyAdminSession() {
+  const cfg = getCloudConfig();
+  if (!cfg.url || !cfg.anonKey) {
+    return { authorized: false, reason: 'not_configured' };
+  }
+
+  let session = getCloudSession();
+  if (!session?.access_token) {
+    return { authorized: false, reason: 'no_session' };
+  }
+
+  try {
+    let user = await fetchAuthUser(cfg, session.access_token);
+    if (!user && session.refresh_token) {
+      session = await refreshSessionToken(cfg, session.refresh_token);
+      if (session?.access_token) {
+        user = await fetchAuthUser(cfg, session.access_token);
+      }
+    }
+
+    if (!user?.id) {
+      clearCloudSession();
+      return { authorized: false, reason: 'invalid_session' };
+    }
+
+    const isAdmin = await checkAdminMembership(cfg, session.access_token, user.id);
+    if (!isAdmin) {
+      await signOutCloud();
+      return { authorized: false, reason: 'not_admin' };
+    }
+
+    return { authorized: true, user, session };
+  } catch {
+    return { authorized: false, reason: 'network_error' };
+  }
+}
+
 export async function signInWithPassword(email, password) {
   const cfg = getCloudConfig();
   if (!cfg.url || !cfg.anonKey) {
@@ -85,6 +186,17 @@ export async function signInWithPassword(email, password) {
   }
 
   localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(payload));
+
+  // Verify the signed-in user is registered in public.admin_users
+  const userId = payload?.user?.id || (await fetchAuthUser(cfg, payload.access_token))?.id;
+  const isAdmin = await checkAdminMembership(cfg, payload.access_token, userId);
+  if (!isAdmin) {
+    await signOutCloud();
+    throw new Error(
+      'Access denied: your account is not listed in public.admin_users.',
+    );
+  }
+
   return payload;
 }
 
@@ -144,6 +256,7 @@ export async function pushPortfolioStateToCloud(data) {
       id: 'main',
       data,
       updated_at: new Date().toISOString(),
+      updated_by: session.user?.id || null,
     }),
   });
 

@@ -27,7 +27,13 @@ export function mountHeroThreeAccent(containerId = 'hero-three-canvas') {
   container.appendChild(renderer.domElement);
 
   const rootGroup = new THREE.Group();
-  rootGroup.position.set(2.3, 0.2, 0);
+  const updateResponsiveLayout = () => {
+    const isStacked = window.innerWidth < 960;
+    rootGroup.position.x = isStacked ? 0 : 2.3;
+    camera.position.z = window.innerWidth < 520 ? 10.2 : 8.5;
+  };
+  updateResponsiveLayout();
+  rootGroup.position.y = 0.2;
   scene.add(rootGroup);
 
   // Subtle architectural wireframe torus knot
@@ -82,9 +88,9 @@ export function mountHeroThreeAccent(containerId = 'hero-three-canvas') {
   const onResize = () => {
     if (!container.clientWidth || !container.clientHeight) return;
     camera.aspect = container.clientWidth / container.clientHeight;
+    updateResponsiveLayout();
     camera.updateProjectionMatrix();
     renderer.setSize(container.clientWidth, container.clientHeight);
-    rootGroup.position.x = window.innerWidth < 960 ? 0 : 2.3;
   };
   window.addEventListener('resize', onResize);
 

@@ -21,11 +21,13 @@ import {
   saveCloudConfig,
   signInWithPassword,
   signOutCloud,
+  verifyAdminSession,
 } from '../core/supabase-client.js';
 import { applyPortfolioTheme } from '../core/theme.js';
 import { escapeHtml } from '../ui/layout.js';
 
 let draft = getPortfolioData();
+let verifiedAdminUser = null;
 applyPortfolioTheme(draft);
 
 function showToast(msg) {
@@ -43,14 +45,14 @@ function updateCloudBanner() {
   const configured = isCloudConfigured();
   const session = getCloudSession();
 
-  if (configured && session) {
+  if (configured && session && verifiedAdminUser) {
     banner.className = 'mode-banner cloud';
     banner.innerHTML = `
       <div>
-        <strong>Cloud Sync Connected:</strong> Authenticated Supabase session active. Edits &amp; uploads persist across all devices.
+        <strong>Authorized Admin Session (${escapeHtml(verifiedAdminUser.email || 'Admin')}):</strong> Supabase Auth &amp; Row Level Security active. Edits &amp; uploads persist across all devices.
       </div>
-      <span class="pill pill-accent">Production Cloud Mode</span>`;
-    pill.textContent = 'Cloud Sync Active';
+      <span class="pill pill-accent">Protected Cloud Mode</span>`;
+    pill.textContent = verifiedAdminUser.email || 'Authorized Admin';
     pill.className = 'pill pill-accent';
   } else if (configured) {
     banner.className = 'mode-banner warning';
@@ -406,8 +408,8 @@ function renderSkillsAndServices() {
         (sk, idx) => `
         <div class="admin-grid-2" data-skill-key="${key}" data-skill-idx="${idx}" style="align-items:end;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--border-subtle);">
           <div class="form-field" style="margin:0;"><label>Skill Name</label><input class="form-input sk-name" value="${escapeHtml(sk.name)}" /></div>
-          <div style="display:flex;gap:10px;align-items:end;">
-            <div class="form-field" style="margin:0;flex:1;"><label>Note</label><input class="form-input sk-note" value="${escapeHtml(sk.note || '')}" /></div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:end;">
+            <div class="form-field" style="margin:0;flex:1;min-width:140px;"><label>Note</label><input class="form-input sk-note" value="${escapeHtml(sk.note || '')}" /></div>
             <div class="form-field" style="margin:0;width:84px;"><label>%</label><input class="form-input sk-lvl" type="number" min="10" max="100" value="${Number(sk.level || 85)}" /></div>
             <button type="button" class="btn btn-ghost sk-del" style="color:#f87171;">✕</button>
           </div>
@@ -539,8 +541,8 @@ function renderContactPanel() {
       (soc, idx) => `
       <div class="admin-grid-2" data-soc-idx="${idx}" style="align-items:end;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--border-subtle);">
         <div class="form-field" style="margin:0;"><label>Platform Label</label><input class="form-input soc-label" value="${escapeHtml(soc.label)}" /></div>
-        <div style="display:flex;gap:10px;align-items:end;">
-          <div class="form-field" style="margin:0;flex:1;"><label>URL</label><input class="form-input soc-url" value="${escapeHtml(soc.url)}" /></div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:end;">
+          <div class="form-field" style="margin:0;flex:1;min-width:160px;"><label>URL</label><input class="form-input soc-url" value="${escapeHtml(soc.url)}" /></div>
           <label style="font-size:0.84rem;display:flex;align-items:center;gap:5px;padding-bottom:10px;">
             <input type="checkbox" class="soc-enabled" ${soc.enabled !== false ? 'checked' : ''} /> Show
           </label>
@@ -795,11 +797,15 @@ function bindEvents() {
     }
   });
 
-  document.getElementById('sb-signout-btn').addEventListener('click', async () => {
+  async function handleSecureLogout() {
     await signOutCloud();
-    updateCloudBanner();
-    showToast('Signed out of Supabase.');
-  });
+    verifiedAdminUser = null;
+    document.getElementById('admin-shell')?.setAttribute('hidden', '');
+    window.location.replace('./admin.html?auth=login');
+  }
+
+  document.getElementById('admin-logout-btn')?.addEventListener('click', handleSecureLogout);
+  document.getElementById('sb-signout-btn').addEventListener('click', handleSecureLogout);
 
   document.getElementById('sb-pull-btn').addEventListener('click', async () => {
     draft = await syncPortfolioFromCloud();
@@ -841,7 +847,97 @@ function bindEvents() {
   });
 }
 
+function showAdminLoginScreen(reason) {
+  const gate = document.getElementById('admin-auth-gate');
+  const shell = document.getElementById('admin-shell');
+  const checking = document.getElementById('auth-checking-state');
+  const form = document.getElementById('admin-login-form');
+  const errorBox = document.getElementById('gate-error');
+  const cloudDetails = document.getElementById('gate-cloud-details');
+
+  shell.setAttribute('hidden', '');
+  gate.removeAttribute('hidden');
+  checking.setAttribute('hidden', '');
+  form.removeAttribute('hidden');
+
+  const cfg = getCloudConfig();
+  document.getElementById('gate-sb-url').value = cfg.url || '';
+  document.getElementById('gate-sb-key').value = cfg.anonKey || '';
+  document.getElementById('gate-sb-bucket').value = cfg.bucket || 'portfolio-media';
+
+  if (cfg.fromEnv) {
+    cloudDetails.setAttribute('hidden', '');
+  } else if (!isCloudConfigured()) {
+    cloudDetails.open = true;
+    errorBox.textContent =
+      'Supabase connection is not configured yet. Enter your Supabase Project URL and Anon Key below, or set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY.';
+    errorBox.removeAttribute('hidden');
+  } else if (reason === 'not_admin') {
+    errorBox.textContent =
+      'Access denied: your account is not registered as an authorized administrator.';
+    errorBox.removeAttribute('hidden');
+  } else if (reason === 'invalid_session') {
+    errorBox.textContent = 'Your administrator session expired. Please sign in again.';
+    errorBox.removeAttribute('hidden');
+  }
+
+  document.getElementById('gate-save-cfg-btn').addEventListener('click', () => {
+    saveCloudConfig({
+      url: document.getElementById('gate-sb-url').value,
+      anonKey: document.getElementById('gate-sb-key').value,
+      bucket: document.getElementById('gate-sb-bucket').value,
+    });
+    errorBox.setAttribute('hidden', '');
+    showToast('Supabase connection settings saved. Sign in below.');
+  });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const submitBtn = document.getElementById('gate-submit-btn');
+    const email = document.getElementById('gate-email').value.trim();
+    const pass = document.getElementById('gate-password').value;
+
+    errorBox.setAttribute('hidden', '');
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Signing In…';
+
+    try {
+      await signInWithPassword(email, pass);
+      window.location.replace('./admin.html');
+    } catch (err) {
+      errorBox.textContent = err.message || 'Authentication failed.';
+      errorBox.removeAttribute('hidden');
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Sign In';
+    }
+  });
+}
+
 (async function init() {
+  const params = new URLSearchParams(window.location.search);
+  const authResult = await verifyAdminSession();
+
+  if (!authResult.authorized) {
+    if (params.get('auth') !== 'login') {
+      const target = new URL('./admin.html', window.location.href);
+      target.searchParams.set('auth', 'login');
+      window.location.replace(target.toString());
+      return;
+    }
+    showAdminLoginScreen(authResult.reason);
+    return;
+  }
+
+  if (params.get('auth') === 'login') {
+    window.history.replaceState({}, '', './admin.html');
+  }
+
+  verifiedAdminUser = authResult.user;
+  document.getElementById('admin-auth-gate')?.setAttribute('hidden', '');
+  document.getElementById('admin-shell')?.removeAttribute('hidden');
+
+  draft = await syncPortfolioFromCloud();
+  applyPortfolioTheme(draft);
   await renderAll();
   bindEvents();
 })();

@@ -1,4 +1,4 @@
-import{i as n,e}from"./layout-C7-gxixQ.js";import{r as o}from"./animations-Y3t_YVgB.js";import"./gsap-DdEiTQuA.js";n("services",async i=>{const s=document.getElementById("page-content");if(!s)return;const{services:c,pageCopy:t}=i;s.innerHTML=`
+import{i as n,e}from"./layout-Rn9hFIae.js";import{r as o}from"./animations-Y3t_YVgB.js";import"./gsap-DdEiTQuA.js";n("services",async i=>{const s=document.getElementById("page-content");if(!s)return;const{services:c,pageCopy:t}=i;s.innerHTML=`
     <section class="page-hero">
       <div class="container">
         <span class="eyebrow" data-hero-animate>What I Deliver</span>

@@ -34,9 +34,8 @@ initPublicPage('projects', async (data) => {
           <input
             type="search"
             id="project-search"
-            class="form-input"
+            class="form-input project-search-input"
             placeholder="Search projects or tech..."
-            style="max-width: 280px;"
             aria-label="Search projects"
           />
         </div>

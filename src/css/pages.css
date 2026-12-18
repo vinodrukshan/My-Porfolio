@@ -2,9 +2,10 @@
 .hero-section {
   position: relative;
   min-height: calc(100vh - var(--nav-height));
+  min-height: calc(100svh - var(--nav-height));
   display: flex;
   align-items: center;
-  padding-block: clamp(44px, 6vw, 84px);
+  padding-block: clamp(36px, 5vw, 84px);
   overflow: hidden;
 }
 
@@ -47,7 +48,7 @@
 }
 
 .hero-name {
-  font-size: clamp(2.8rem, 6.2vw, 5.1rem);
+  font-size: clamp(2.15rem, 6.2vw, 5.1rem);
   font-weight: 700;
   letter-spacing: -0.035em;
   line-height: 1.02;
@@ -182,9 +183,15 @@
 
 .skill-row-top {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
+  gap: 4px 12px;
   margin-bottom: 8px;
+}
+
+.project-search-input {
+  max-width: 280px;
 }
 
 .skill-name {
@@ -383,6 +390,16 @@
     grid-template-columns: 1fr;
   }
 
+  .hero-grid > *,
+  .about-grid > *,
+  .skills-columns > *,
+  .case-story-grid > *,
+  .gallery-grid > *,
+  .services-grid > *,
+  .contact-grid > * {
+    min-width: 0;
+  }
+
   .portrait-stage {
     max-width: 360px;
   }
@@ -397,11 +414,52 @@
   }
 }
 
+@media (max-width: 640px) {
+  .info-panel,
+  .skill-group-card,
+  .case-story-card,
+  .service-card {
+    padding: 22px;
+  }
+
+  .case-meta-grid {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+
+  .project-search-input {
+    max-width: 100%;
+  }
+
+  .lightbox-modal {
+    padding: 14px;
+  }
+}
+
 @media (max-width: 560px) {
   .interest-grid {
     grid-template-columns: 1fr;
   }
+
+  .hero-cta-group .btn {
+    flex: 1 1 auto;
+  }
+
+  .hero-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+@media (max-width: 400px) {
   .hero-metrics {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-height: 540px) and (orientation: landscape) {
+  .hero-section {
+    min-height: auto;
+    padding-block: 28px;
   }
 }

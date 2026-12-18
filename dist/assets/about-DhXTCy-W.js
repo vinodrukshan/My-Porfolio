@@ -1,4 +1,4 @@
-import{i as p,e as a,r as d,a as m,t as v}from"./layout-C7-gxixQ.js";import{r as y}from"./animations-Y3t_YVgB.js";import"./gsap-DdEiTQuA.js";p("about",async i=>{var r;const s=document.getElementById("page-content");if(!s)return;const{profile:e,pageCopy:n,education:o,contact:c}=i;s.innerHTML=`
+import{i as p,e as a,r as d,a as m,t as v}from"./layout-Rn9hFIae.js";import{r as y}from"./animations-Y3t_YVgB.js";import"./gsap-DdEiTQuA.js";p("about",async i=>{var r;const s=document.getElementById("page-content");if(!s)return;const{profile:e,pageCopy:n,education:o,contact:c}=i;s.innerHTML=`
     <section class="page-hero">
       <div class="container">
         <span class="eyebrow" data-hero-animate>About Me</span>
