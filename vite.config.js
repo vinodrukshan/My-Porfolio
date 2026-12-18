@@ -1,19 +1,29 @@
+
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 
+// Fix __dirname for ES modules
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
 /**
- * Copies the root `assets/` folder (images, fonts, 3D models) into `dist/assets/`
- * on production builds so `./assets/...` paths work identically in dev and prod.
+ * Copies the root assets folder into dist/assets
+ * so ./assets/... paths work in production.
  */
 function copyAssetsPlugin() {
   return {
     name: 'copy-portfolio-assets',
+
     closeBundle() {
       const srcDir = path.resolve(__dirname, 'assets');
       const destDir = path.resolve(__dirname, 'dist/assets');
+
       if (fs.existsSync(srcDir)) {
-        fs.cpSync(srcDir, destDir, { recursive: true });
+        fs.cpSync(srcDir, destDir, {
+          recursive: true,
+          force: true,
+        });
       }
     },
   };
@@ -21,22 +31,32 @@ function copyAssetsPlugin() {
 
 export default defineConfig({
   base: './',
+
   publicDir: false,
+
   css: {
     postcss: {
       plugins: [],
     },
   },
+
   plugins: [copyAssetsPlugin()],
-  assetsInclude: ['**/*.glb', '**/*.gltf'],
+
+  assetsInclude: [
+    '**/*.glb',
+    '**/*.gltf',
+  ],
+
   server: {
     port: 5173,
     open: false,
   },
+
   build: {
     outDir: 'dist',
     sourcemap: false,
     chunkSizeWarningLimit: 900,
+
     rollupOptions: {
       input: {
         index: path.resolve(__dirname, 'index.html'),
@@ -49,6 +69,7 @@ export default defineConfig({
         contact: path.resolve(__dirname, 'contact.html'),
         admin: path.resolve(__dirname, 'admin.html'),
       },
+
       output: {
         manualChunks: {
           three: ['three'],
